@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đại Từ & Từ Định Lượng — TOEIC</title>
+<style>
+:root{
+  --bl:#3b82f6;--bld:#1d4ed8;--bll:#eff6ff;
+  --gr:#10b981;--grl:#ecfdf5;
+  --or:#f59e0b;--orl:#fffbeb;
+  --rd:#ef4444;--rdl:#fef2f2;
+  --pu:#8b5cf6;--pul:#f5f3ff;
+  --pi:#ec4899;--pil:#fdf2f8;
+  --tx:#111827;--tx2:#374151;--tx3:#6b7280;
+  --bd:#e5e7eb;--bg:#f0f4ff;--w:#fff;
+  --r:10px;--sh:0 2px 14px rgba(0,0,0,.08)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#0f172a,#1e3a8a,#6d28d9);color:#fff;padding:0}
+.hdr-in{max-width:980px;margin:0 auto;padding:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hdr-ico{font-size:38px}.hdr-t{font-size:22px;font-weight:800}.hdr-s{font-size:13px;opacity:.85;margin-top:2px}
+.hdr-b{margin-left:auto;background:rgba(255,255,255,.15);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;white-space:nowrap}
+
+/* NAV */
+.nav{background:var(--w);border-bottom:2px solid var(--bd);position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+.nav-in{max-width:980px;margin:0 auto;display:flex;overflow-x:auto;padding:0 8px;gap:0}
+.nb{padding:12px 13px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:600;color:var(--tx3);white-space:nowrap;border-bottom:3px solid transparent;transition:all .15s}
+.nb:hover{color:var(--bl);background:var(--bll)}.nb.on{color:var(--bld);border-bottom-color:var(--bl)}
+
+/* MAIN */
+.main{max-width:980px;margin:0 auto;padding:22px 14px}
+.sec{display:none}.sec.on{display:block}
+
+/* CARD */
+.card{background:var(--w);border-radius:14px;padding:22px;box-shadow:var(--sh);margin-bottom:18px}
+.ct{font-size:18px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.cs{color:var(--tx3);font-size:13px;margin-bottom:16px}
+
+/* RULE BLOCK */
+.rb{border-radius:11px;padding:15px 18px;margin-bottom:13px;border-left:5px solid}
+.rb.bl{background:var(--bll);border-color:var(--bl)}.rb.gr{background:var(--grl);border-color:var(--gr)}
+.rb.or{background:var(--orl);border-color:var(--or)}.rb.pu{background:var(--pul);border-color:var(--pu)}
+.rb.rd{background:var(--rdl);border-color:var(--rd)}.rb.pi{background:var(--pil);border-color:var(--pi)}
+.rl{font-weight:800;font-size:15px;margin-bottom:8px}
+.rb.bl .rl{color:var(--bld)}.rb.gr .rl{color:#065f46}.rb.or .rl{color:#92400e}.rb.pu .rl{color:#5b21b6}.rb.rd .rl{color:#991b1b}.rb.pi .rl{color:#9d174d}
+
+/* EXAMPLE ROW */
+.er{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.07);font-size:14px;line-height:1.5}
+.er:last-child{border-bottom:none}
+.ee{font-weight:700;flex:1.2}.ev{color:var(--tx3);flex:1}
+.etg{background:var(--bl);color:#fff;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap;align-self:flex-start;margin-top:2px}
+.etg.gr{background:var(--gr)}.etg.or{background:var(--or)}.etg.pu{background:var(--pu)}.etg.rd{background:var(--rd)}.etg.pi{background:var(--pi)}
+
+/* TIP / WARN */
+.tip{background:#fefce8;border:1px solid #fde047;border-radius:9px;padding:12px 14px;font-size:13.5px;margin:10px 0}
+.tip b{color:#854d0e}
+.warn{background:var(--rdl);border:1px solid #fca5a5;border-radius:9px;padding:12px 14px;font-size:13.5px;margin:10px 0}
+.warn b{color:#991b1b}
+
+/* PRONOUN TABLE */
+.ptable{width:100%;border-collapse:collapse;font-size:13px;border-radius:10px;overflow:hidden;margin:10px 0}
+.ptable th{padding:10px 12px;text-align:left;font-weight:700;font-size:12px;background:#1e40af;color:#fff}
+.ptable td{padding:9px 12px;border-top:1px solid var(--bd)}
+.ptable tr:nth-child(even) td{background:#f9fafb}
+.ptable tr:hover td{background:var(--bll)}
+.hi-sub{color:var(--bl);font-weight:800}
+.hi-obj{color:var(--gr);font-weight:800}
+.hi-pos-adj{color:var(--or);font-weight:800}
+.hi-pos-pro{color:var(--pu);font-weight:800}
+.hi-ref{color:var(--pi);font-weight:800}
+
+/* QUANTIFIER TABLE */
+.qtable{width:100%;border-collapse:collapse;font-size:13px;overflow:hidden;border-radius:10px}
+.qtable th{padding:10px 12px;font-weight:700;font-size:12px;text-align:center}
+.qtable td{padding:9px 12px;border-top:1px solid var(--bd);text-align:center}
+.qtable tr:nth-child(even) td{background:#f9fafb}
+.qh1{background:#065f46;color:#fff}.qh2{background:#1d4ed8;color:#fff}.qh3{background:#7c3aed;color:#fff}
+.qc{color:var(--gr);font-weight:700}.qu{color:var(--bl);font-weight:700}.qb{color:var(--pu);font-weight:700}
+
+/* EXERCISE ENGINE */
+.ex-block{background:var(--w);border-radius:14px;box-shadow:var(--sh);margin-bottom:22px;overflow:hidden}
+.ex-hdr{padding:15px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ex-num{background:var(--bl);color:#fff;border-radius:8px;padding:4px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.ex-title{font-size:14px;font-weight:700;color:var(--tx);flex:1}
+.ex-inst{font-size:13px;color:var(--tx3);padding:9px 20px;background:#fafafa;border-bottom:1px solid var(--bd)}
+.ex-body{padding:0}
+.qr{padding:14px 20px;border-bottom:1px solid #f3f4f6}
+.qr:last-child{border-bottom:none}
+.qr-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.qr-n{background:var(--bg);color:var(--tx3);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap;margin-top:2px}
+.qr-q{font-size:15px;font-weight:600;line-height:1.6;flex:1}
+.blank{display:inline-block;min-width:55px;border-bottom:2px solid var(--bl);color:var(--bl);font-style:italic;padding:0 3px;text-align:center}
+.opts-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.opt{padding:8px 15px;border:2px solid var(--bd);border-radius:8px;background:#fafafa;cursor:pointer;font-size:14px;font-weight:600;transition:all .15s;color:var(--tx)}
+.opt:hover:not([disabled]){border-color:var(--bl);background:var(--bll);color:var(--bld)}
+.opt.ok{border-color:var(--gr)!important;background:var(--grl)!important;color:#065f46!important}
+.opt.err{border-color:var(--rd)!important;background:var(--rdl)!important;color:#991b1b!important}
+.fb{margin-top:8px;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--grl);border:1px solid #86efac;color:#065f46}
+.fb.err{background:var(--rdl);border:1px solid #fca5a5;color:#991b1b}
+.sub-row{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--bd);flex-wrap:wrap;align-items:center}
+.sc-disp{font-size:13px;color:var(--tx3)}
+.btn{padding:10px 18px;border:none;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700;transition:all .15s}
+.btn-bl{background:var(--bl);color:#fff}.btn-bl:hover{background:var(--bld)}
+.btn-gh{background:#f3f4f6;color:var(--tx);border:1px solid var(--bd)}.btn-gh:hover{background:var(--bd)}
+
+/* HOME */
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:620px){.home-grid{grid-template-columns:1fr 1fr}.opts-row{gap:6px}.er{flex-direction:column;gap:3px}}
+@media(max-width:400px){.home-grid{grid-template-columns:1fr}}
+.hg-c{border-radius:12px;padding:15px;cursor:pointer;transition:transform .15s;border:2px solid transparent}
+.hg-c:hover{transform:translateY(-2px)}
+.hg-c.bl{background:var(--bll);border-color:#bfdbfe}.hg-c.gr{background:var(--grl);border-color:#6ee7b7}
+.hg-c.or{background:var(--orl);border-color:#fde68a}.hg-c.pu{background:var(--pul);border-color:#ddd6fe}
+.hg-c.pi{background:var(--pil);border-color:#fbcfe8}.hg-c.rd{background:var(--rdl);border-color:#fca5a5}
+.hg-ico{font-size:26px;margin-bottom:5px}.hg-t{font-size:13px;font-weight:700}.hg-s{font-size:11px;color:var(--tx3);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--pul);color:var(--pu);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;margin-bottom:10px}
+.sec-t{font-size:20px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.sec-d{color:var(--tx3);font-size:14px;margin-bottom:20px}
+.cor{color:var(--gr);font-weight:700}.wro{color:var(--rd);text-decoration:line-through}
+
+/* CHEAT */
+.cheat-table{width:100%;border-collapse:collapse;font-size:13px}
+.cheat-table th{padding:9px 12px;text-align:left;font-weight:700;background:#1e40af;color:#fff}
+.cheat-table td{padding:8px 12px;border-top:1px solid var(--bd)}
+.cheat-table tr:nth-child(even) td{background:#f9fafb}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-ico">🧑‍🎓</div>
+    <div>
+      <div class="hdr-t">Tuần 2: Pronouns + Quantifiers</div>
+      <div class="hdr-s">Đại từ & Từ định lượng · Lý thuyết đầy đủ · 7 dạng bài tập · Đáp án tức thì · TOEIC Part 5</div>
+    </div>
+    <div class="hdr-b">🎯 TOEIC Part 5</div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-in">
+    <button class="nb on" onclick="go('home',this)">🏠 Tổng quan</button>
+    <button class="nb" onclick="go('sub',this)">👤 Đại từ chủ ngữ</button>
+    <button class="nb" onclick="go('obj',this)">🎯 Đại từ tân ngữ</button>
+    <button class="nb" onclick="go('pos',this)">🔑 Sở hữu</button>
+    <button class="nb" onclick="go('ref',this)">🪞 Phản thân</button>
+    <button class="nb" onclick="go('indef',this)">❓ Bất định</button>
+    <button class="nb" onclick="go('quant',this)">📊 Từ định lượng</button>
+    <button class="nb" onclick="go('someany',this)">🔵 some/any/no</button>
+    <button class="nb" onclick="go('ex1',this)">📝 BT1</button>
+    <button class="nb" onclick="go('ex2',this)">📝 BT2</button>
+    <button class="nb" onclick="go('ex3',this)">📝 BT3</button>
+    <button class="nb" onclick="go('ex4',this)">📝 BT4</button>
+    <button class="nb" onclick="go('ex5',this)">📝 BT5</button>
+    <button class="nb" onclick="go('toeic',this)">🏆 TOEIC</button>
+    <button class="nb" onclick="go('cheat',this)">📌 Tóm tắt</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="home" class="sec on">
+  <div class="badge">📚 Mindmap English Grammar + English Grammar in Use (Cambridge)</div>
+  <h1 class="sec-t">🧑‍🎓 Tuần 2 — Đại Từ & Từ Định Lượng</h1>
+  <p class="sec-d">Hai chủ điểm quan trọng của Tuần 2 trong lộ trình TOEIC. Đại từ giúp tránh lặp từ; Từ định lượng giúp diễn đạt số lượng chính xác.</p>
+  <div class="home-grid">
+    <div class="hg-c bl" onclick="gn('sub')"><div class="hg-ico">👤</div><div class="hg-t">Đại từ chủ ngữ</div><div class="hg-s">I, you, he, she, it, we, they</div></div>
+    <div class="hg-c gr" onclick="gn('obj')"><div class="hg-ico">🎯</div><div class="hg-t">Đại từ tân ngữ</div><div class="hg-s">me, you, him, her, it, us, them</div></div>
+    <div class="hg-c or" onclick="gn('pos')"><div class="hg-ico">🔑</div><div class="hg-t">Sở hữu</div><div class="hg-s">my/mine, your/yours...</div></div>
+    <div class="hg-c pi" onclick="gn('ref')"><div class="hg-ico">🪞</div><div class="hg-t">Đại từ phản thân</div><div class="hg-s">myself, yourself, himself...</div></div>
+    <div class="hg-c pu" onclick="gn('indef')"><div class="hg-ico">❓</div><div class="hg-t">Đại từ bất định</div><div class="hg-s">someone, anything, nowhere...</div></div>
+    <div class="hg-c rd" onclick="gn('quant')"><div class="hg-ico">📊</div><div class="hg-t">Từ định lượng</div><div class="hg-s">much/many, few/little, both/all...</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">📝 7 Dạng bài tập — Đáp án & giải thích tức thì</div>
+    <div class="cs">Bấm vào để bắt đầu luyện tập</div>
+    <div style="display:grid;gap:8px">
+      <div onclick="gn('ex1')" style="cursor:pointer;background:var(--bll);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--bl)"><span style="font-size:18px">📝</span><div><strong>BT1 — Đại từ chủ ngữ & tân ngữ</strong> <span style="font-size:12px;color:var(--tx3)">(10 câu · từ sách Mindmap)</span></div></div>
+      <div onclick="gn('ex2')" style="cursor:pointer;background:var(--grl);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--gr)"><span style="font-size:18px">🔑</span><div><strong>BT2 — Sở hữu cách (Possessive)</strong> <span style="font-size:12px;color:var(--tx3)">(10 câu · my/mine, his/hers...)</span></div></div>
+      <div onclick="gn('ex3')" style="cursor:pointer;background:var(--pil);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--pi)"><span style="font-size:18px">🪞</span><div><strong>BT3 — Đại từ phản thân (Reflexive)</strong> <span style="font-size:12px;color:var(--tx3)">(10 câu · Grammar in Use Unit 82)</span></div></div>
+      <div onclick="gn('ex4')" style="cursor:pointer;background:var(--orl);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--or)"><span style="font-size:18px">📊</span><div><strong>BT4 — much/many/little/few</strong> <span style="font-size:12px;color:var(--tx3)">(12 câu · Grammar in Use Unit 87)</span></div></div>
+      <div onclick="gn('ex5')" style="cursor:pointer;background:var(--pul);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--pu)"><span style="font-size:18px">🔵</span><div><strong>BT5 — some / any / no / none</strong> <span style="font-size:12px;color:var(--tx3)">(12 câu · từ sách Mindmap + Grammar in Use)</span></div></div>
+      <div onclick="gn('toeic')" style="cursor:pointer;background:#fef9c3;border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:12px;border-left:4px solid var(--or)"><span style="font-size:18px">🏆</span><div><strong>TOEIC Part 5 — Tổng hợp</strong> <span style="font-size:12px;color:var(--tx3)">(15 câu · format thi thực tế)</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBJECT PRONOUNS -->
+<div id="sub" class="sec">
+  <h1 class="sec-t">👤 Đại Từ Chủ Ngữ (Subject Pronouns)</h1>
+  <p class="sec-d">Đại từ chủ ngữ dùng để <strong>thay thế cho chủ ngữ</strong> trong câu — là người hoặc vật thực hiện hành động.</p>
+  <div class="card">
+    <div class="ct">📋 Bảng tổng hợp tất cả loại đại từ</div>
+    <table class="ptable">
+      <thead><tr><th>Ngôi</th><th>Số</th><th class="hi-sub">Chủ ngữ</th><th class="hi-obj">Tân ngữ</th><th class="hi-pos-adj">TT sở hữu</th><th class="hi-pos-pro">ĐT sở hữu</th><th class="hi-ref">Phản thân</th></tr></thead>
+      <tbody>
+        <tr><td>Ngôi 1</td><td>Ít</td><td class="hi-sub">I</td><td class="hi-obj">me</td><td class="hi-pos-adj">my</td><td class="hi-pos-pro">mine</td><td class="hi-ref">myself</td></tr>
+        <tr><td>Ngôi 2</td><td>Ít/Nhiều</td><td class="hi-sub">you</td><td class="hi-obj">you</td><td class="hi-pos-adj">your</td><td class="hi-pos-pro">yours</td><td class="hi-ref">yourself/yourselves</td></tr>
+        <tr><td>Ngôi 3</td><td>Ít (nam)</td><td class="hi-sub">he</td><td class="hi-obj">him</td><td class="hi-pos-adj">his</td><td class="hi-pos-pro">his</td><td class="hi-ref">himself</td></tr>
+        <tr><td>Ngôi 3</td><td>Ít (nữ)</td><td class="hi-sub">she</td><td class="hi-obj">her</td><td class="hi-pos-adj">her</td><td class="hi-pos-pro">hers</td><td class="hi-ref">herself</td></tr>
+        <tr><td>Ngôi 3</td><td>Ít (vật)</td><td class="hi-sub">it</td><td class="hi-obj">it</td><td class="hi-pos-adj">its</td><td class="hi-pos-pro">its</td><td class="hi-ref">itself</td></tr>
+        <tr><td>Ngôi 1</td><td>Nhiều</td><td class="hi-sub">we</td><td class="hi-obj">us</td><td class="hi-pos-adj">our</td><td class="hi-pos-pro">ours</td><td class="hi-ref">ourselves</td></tr>
+        <tr><td>Ngôi 3</td><td>Nhiều</td><td class="hi-sub">they</td><td class="hi-obj">them</td><td class="hi-pos-adj">their</td><td class="hi-pos-pro">theirs</td><td class="hi-ref">themselves</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="ct">🔵 Đại từ chủ ngữ — Subject Pronouns</div>
+    <div class="rb bl"><div class="rl">Dùng khi đại từ là CHỦ NGỮ của câu (làm hành động)</div>
+      <div class="er"><div class="ee"><strong>I</strong> work at ABC Company.</div><div class="ev">Tôi làm việc tại ABC.</div><div class="etg">Ngôi 1 ít</div></div>
+      <div class="er"><div class="ee"><strong>She</strong> is the manager of HR.</div><div class="ev">Cô ấy là trưởng phòng nhân sự.</div><div class="etg">Ngôi 3 nữ</div></div>
+      <div class="er"><div class="ee"><strong>They</strong> signed the contract yesterday.</div><div class="ev">Họ đã ký hợp đồng hôm qua.</div><div class="etg">Ngôi 3 nhiều</div></div>
+      <div class="er"><div class="ee"><strong>It</strong> was a successful meeting.</div><div class="ev">Đó là một cuộc họp thành công.</div><div class="etg">Vật/khái niệm</div></div>
+    </div>
+    <div class="tip"><b>💡 Nhớ:</b> Subject pronouns → đứng ĐẦU câu hoặc sau động từ "to be": <em>It is <strong>I</strong> who called.</em></div>
+  </div>
+</div>
+
+<!-- OBJECT PRONOUNS -->
+<div id="obj" class="sec">
+  <h1 class="sec-t">🎯 Đại Từ Tân Ngữ (Object Pronouns)</h1>
+  <p class="sec-d">Đại từ tân ngữ dùng khi đại từ là <strong>tân ngữ</strong> (bổ nghĩa cho động từ hoặc giới từ).</p>
+  <div class="card">
+    <div class="ct">📋 Đại từ tân ngữ trong câu</div>
+    <div class="rb gr"><div class="rl">Sau động từ (direct/indirect object)</div>
+      <div class="er"><div class="ee">The manager called <strong>me</strong> this morning.</div><div class="ev">Quản lý gọi tôi sáng nay. (me = tân ngữ)</div></div>
+      <div class="er"><div class="ee">Can you help <strong>us</strong> with this report?</div><div class="ev">Bạn có thể giúp chúng tôi không?</div></div>
+      <div class="er"><div class="ee">I sent <strong>him</strong> the invoice last week.</div><div class="ev">Tôi gửi hóa đơn cho anh ấy tuần trước.</div></div>
+    </div>
+    <div class="rb bl"><div class="rl">Sau giới từ (preposition + object pronoun)</div>
+      <div class="er"><div class="ee">This package is for <strong>her</strong>.</div><div class="ev">Gói này dành cho cô ấy.</div></div>
+      <div class="er"><div class="ee">The email was sent to <strong>them</strong>.</div><div class="ev">Email đã được gửi cho họ.</div></div>
+      <div class="er"><div class="ee">She spoke to <strong>us</strong> about the new policy.</div><div class="ev">Cô ấy nói chuyện với chúng tôi về chính sách mới.</div></div>
+    </div>
+    <div class="warn"><b>⚠️ Lỗi hay gặp:</b><br>
+    ❌ <span class="wro">Between you and I</span> → ✅ <span class="cor">Between you and me</span> (sau giới từ → tân ngữ)<br>
+    ❌ <span class="wro">She called my colleague and I</span> → ✅ <span class="cor">She called my colleague and me</span></div>
+  </div>
+</div>
+
+<!-- POSSESSIVE -->
+<div id="pos" class="sec">
+  <h1 class="sec-t">🔑 Sở Hữu — Possessive Adjectives & Pronouns</h1>
+  <p class="sec-d">Tiếng Anh có <strong>hai dạng sở hữu</strong> khác nhau — rất dễ nhầm!</p>
+  <div class="card">
+    <div class="ct">⚖️ Tính từ sở hữu vs Đại từ sở hữu</div>
+    <div class="rb or"><div class="rl">Tính từ sở hữu (Possessive Adjectives) — đứng TRƯỚC danh từ</div>
+      <div class="er"><div class="ee">This is <strong>my</strong> report. / That is <strong>your</strong> office.</div><div class="ev">my/your/his/her/its/our/their + DANH TỪ</div><div class="etg or">+ Danh từ</div></div>
+      <div class="er"><div class="ee"><strong>His</strong> presentation was excellent.</div><div class="ev">his presentation → tính từ sở hữu + danh từ</div></div>
+      <div class="er"><div class="ee"><strong>Their</strong> office is on the 5th floor.</div><div class="ev">their office → tính từ sở hữu + danh từ</div></div>
+    </div>
+    <div class="rb pu"><div class="rl">Đại từ sở hữu (Possessive Pronouns) — đứng ĐỘC LẬP, KHÔNG có danh từ sau</div>
+      <div class="er"><div class="ee">This report is <strong>mine</strong>. / That office is <strong>yours</strong>.</div><div class="ev">mine/yours/his/hers/its/ours/theirs — KHÔNG có danh từ sau</div><div class="etg pu">Không + N</div></div>
+      <div class="er"><div class="ee">'Whose car is this?' 'It's <strong>hers</strong>.'</div><div class="ev">hers = her car (thay thế cả cụm)</div></div>
+      <div class="er"><div class="ee">My salary is lower than <strong>his</strong>.</div><div class="ev">his = his salary</div></div>
+    </div>
+    <div class="tip"><b>💡 Mẹo nhớ:</b> Tính từ sở hữu → trước danh từ (my <em>car</em>). Đại từ sở hữu → thay thế cả cụm, đứng độc lập (That car is <em>mine</em>).</div>
+    <div class="warn"><b>⚠️ Lỗi phổ biến TOEIC:</b><br>
+    ❌ <span class="wro">That is hers book.</span> → ✅ <span class="cor">That is her book.</span> (trước N → tính từ sở hữu)<br>
+    ❌ <span class="wro">The book is her.</span> → ✅ <span class="cor">The book is hers.</span> (đứng độc lập → đại từ sở hữu)</div>
+  </div>
+</div>
+
+<!-- REFLEXIVE -->
+<div id="ref" class="sec">
+  <h1 class="sec-t">🪞 Đại Từ Phản Thân (Reflexive Pronouns)</h1>
+  <p class="sec-d">Dùng khi <strong>chủ ngữ và tân ngữ là một</strong>, hoặc để nhấn mạnh chính chủ ngữ đó thực hiện hành động.</p>
+  <div class="card">
+    <div class="ct">📋 Bảng đại từ phản thân</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="rb pi"><div class="rl">Số ít (-self)</div>
+        <div class="er"><div class="ee">I → <strong>my<span style="color:var(--pi)">self</span></strong></div></div>
+        <div class="er"><div class="ee">you → <strong>your<span style="color:var(--pi)">self</span></strong></div></div>
+        <div class="er"><div class="ee">he → <strong>him<span style="color:var(--pi)">self</span></strong></div></div>
+        <div class="er"><div class="ee">she → <strong>her<span style="color:var(--pi)">self</span></strong></div></div>
+        <div class="er"><div class="ee">it → <strong>it<span style="color:var(--pi)">self</span></strong></div></div>
+      </div>
+      <div class="rb pi"><div class="rl">Số nhiều (-selves)</div>
+        <div class="er"><div class="ee">we → <strong>our<span style="color:var(--pi)">selves</span></strong></div></div>
+        <div class="er"><div class="ee">you → <strong>your<span style="color:var(--pi)">selves</span></strong></div></div>
+        <div class="er"><div class="ee">they → <strong>them<span style="color:var(--pi)">selves</span></strong></div></div>
+      </div>
+    </div>
+    <div class="rb gr"><div class="rl">Dùng 1: Chủ ngữ và tân ngữ là một người</div>
+      <div class="er"><div class="ee">I'll pay for <strong>myself</strong>. (not for me)</div><div class="ev">Tôi sẽ tự trả tiền. (I = myself)</div></div>
+      <div class="er"><div class="ee">She introduced <strong>herself</strong> to the team.</div><div class="ev">Cô ấy tự giới thiệu bản thân.</div></div>
+      <div class="er"><div class="ee">They organized the event <strong>themselves</strong>.</div><div class="ev">Họ tự tổ chức sự kiện.</div></div>
+    </div>
+    <div class="rb bl"><div class="rl">Dùng 2: Nhấn mạnh — "chính tự mình làm"</div>
+      <div class="er"><div class="ee">'Who fixed it?' 'I fixed it <strong>myself</strong>.'</div><div class="ev">Chính tôi tự sửa (không ai giúp)</div></div>
+      <div class="er"><div class="ee">The CEO <strong>himself</strong> signed the contract.</div><div class="ev">Chính CEO ký hợp đồng (nhấn mạnh)</div></div>
+      <div class="er"><div class="ee">You can do it <strong>yourself</strong>.</div><div class="ev">Bạn tự làm được (không cần ai)</div></div>
+    </div>
+    <div class="warn"><b>⚠️ KHÔNG dùng phản thân sau:</b> feel, relax, concentrate, meet, wash, shave, dress<br>
+    ❌ <span class="wro">I feel myself nervous.</span> → ✅ <span class="cor">I feel nervous.</span><br>
+    ❌ <span class="wro">concentrate yourself</span> → ✅ <span class="cor">concentrate</span></div>
+    <div class="tip"><b>💡 each other</b> ≠ <b>themselves</b><br>
+    They looked at <strong>themselves</strong> (= mỗi người nhìn chính mình trong gương)<br>
+    They looked at <strong>each other</strong> (= người này nhìn người kia)</div>
+  </div>
+</div>
+
+<!-- INDEFINITE -->
+<div id="indef" class="sec">
+  <h1 class="sec-t">❓ Đại Từ Bất Định (Indefinite Pronouns)</h1>
+  <p class="sec-d">Dùng để nói về <strong>người, vật, địa điểm không xác định cụ thể</strong>. Đây là điểm TOEIC hay ra!</p>
+  <div class="card">
+    <div class="ct">📋 Bảng 3 nhóm đại từ bất định</div>
+    <table class="ptable">
+      <thead><tr><th>Nhóm</th><th>Người (body/one)</th><th>Vật (thing)</th><th>Nơi chốn (where)</th></tr></thead>
+      <tbody>
+        <tr><td style="background:#ecfdf5;font-weight:700;color:#065f46">Khẳng định (some-)</td><td><strong>somebody/someone</strong></td><td><strong>something</strong></td><td><strong>somewhere</strong></td></tr>
+        <tr><td style="background:#eff6ff;font-weight:700;color:#1d4ed8">Hỏi/Phủ định (any-)</td><td><strong>anybody/anyone</strong></td><td><strong>anything</strong></td><td><strong>anywhere</strong></td></tr>
+        <tr><td style="background:#fef2f2;font-weight:700;color:#991b1b">Phủ định tuyệt đối (no-)</td><td><strong>nobody/no one</strong></td><td><strong>nothing</strong></td><td><strong>nowhere</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="rb gr" style="margin-top:14px"><div class="rl">some- → câu khẳng định</div>
+      <div class="er"><div class="ee"><strong>Someone</strong> called while you were out.</div><div class="ev">Có ai đó gọi khi bạn vắng mặt.</div></div>
+      <div class="er"><div class="ee">I need to tell you <strong>something</strong> important.</div><div class="ev">Tôi cần nói với bạn điều gì đó quan trọng.</div></div>
+    </div>
+    <div class="rb bl"><div class="rl">any- → câu hỏi & câu phủ định</div>
+      <div class="er"><div class="ee">Is <strong>anyone</strong> in the office right now?</div><div class="ev">Có ai ở văn phòng không? (câu hỏi)</div></div>
+      <div class="er"><div class="ee">I didn't see <strong>anything</strong> unusual.</div><div class="ev">Tôi không thấy gì bất thường. (phủ định)</div></div>
+    </div>
+    <div class="rb rd"><div class="rl">no- → câu khẳng định có nghĩa phủ định</div>
+      <div class="er"><div class="ee"><strong>Nobody</strong> attended the meeting.</div><div class="ev">Không ai đến họp. (= There was nobody)</div></div>
+      <div class="er"><div class="ee">There's <strong>nothing</strong> left in the budget.</div><div class="ev">Không còn gì trong ngân sách.</div></div>
+    </div>
+    <div class="warn"><b>⚠️ Không dùng double negative!</b><br>
+    ❌ <span class="wro">I didn't see nobody.</span> → ✅ <span class="cor">I didn't see anybody.</span> / <span class="cor">I saw nobody.</span></div>
+  </div>
+</div>
+
+<!-- QUANTIFIERS -->
+<div id="quant" class="sec">
+  <h1 class="sec-t">📊 Từ Định Lượng — Quantifiers</h1>
+  <p class="sec-d">Từ định lượng chỉ <strong>số lượng</strong> của danh từ. Quan trọng nhất: phân biệt dùng với danh từ <strong>đếm được</strong> hay <strong>không đếm được</strong>.</p>
+  <div class="card">
+    <div class="ct">📋 Bảng tổng hợp từ định lượng</div>
+    <table class="qtable">
+      <thead><tr><th class="qh1">Đếm được số nhiều</th><th class="qh2">Không đếm được</th><th class="qh3">Cả hai loại</th></tr></thead>
+      <tbody>
+        <tr><td class="qc">many (nhiều)</td><td class="qu">much (nhiều)</td><td class="qb">a lot of / lots of (nhiều)</td></tr>
+        <tr><td class="qc">few (ít — tiêu cực)</td><td class="qu">little (ít — tiêu cực)</td><td class="qb">plenty of (đủ nhiều)</td></tr>
+        <tr><td class="qc">a few (một vài — tích cực)</td><td class="qu">a little (một chút — tích cực)</td><td class="qb">some / any / no</td></tr>
+        <tr><td class="qc">several (một số)</td><td class="qu">—</td><td class="qb">most / all / half</td></tr>
+        <tr><td class="qc">a number of (một số)</td><td class="qu">an amount of (một lượng)</td><td class="qb">enough (đủ)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="ct">🔍 Chi tiết từng cặp hay nhầm</div>
+    <div class="rb or"><div class="rl">much vs many</div>
+      <div class="er"><div class="ee">I don't have <strong>much</strong> time.</div><div class="ev">time = không đếm được → much</div><div class="etg or">Uncountable</div></div>
+      <div class="er"><div class="ee">She doesn't have <strong>many</strong> friends here.</div><div class="ev">friends = đếm được → many</div><div class="etg">Countable</div></div>
+      <div class="tip" style="margin:6px 0"><b>💡 much</b> ít dùng trong câu khẳng định. Nói: <em>We spent <strong>a lot of</strong> money</em> (không nói "much money" trong câu khẳng định thông thường)</div>
+    </div>
+    <div class="rb gr"><div class="rl">few vs a few / little vs a little — NGHĨA RẤT KHÁC!</div>
+      <div class="er"><div class="ee">He has <strong>few</strong> friends. 😢</div><div class="ev">few = không có nhiều → nghĩa tiêu cực (ít đến mức thiếu)</div></div>
+      <div class="er"><div class="ee">He has <strong>a few</strong> friends. 😊</div><div class="ev">a few = có một vài → nghĩa tích cực (đủ để vui)</div></div>
+      <div class="er"><div class="ee">We have <strong>little</strong> time. 😢</div><div class="ev">little = gần như không có → tiêu cực</div></div>
+      <div class="er"><div class="ee">We have <strong>a little</strong> time. 😊</div><div class="ev">a little = có một chút → đủ dùng → tích cực</div></div>
+    </div>
+    <div class="rb bl"><div class="rl">both / all / neither / none</div>
+      <div class="er"><div class="ee"><strong>Both</strong> candidates are qualified.</div><div class="ev">both = cả hai (= 2 người)</div></div>
+      <div class="er"><div class="ee"><strong>All</strong> employees must attend.</div><div class="ev">all = tất cả (= 3+ người/vật)</div></div>
+      <div class="er"><div class="ee"><strong>Neither</strong> option is perfect.</div><div class="ev">neither = cả hai đều không (= 2 thứ, phủ định)</div></div>
+      <div class="er"><div class="ee"><strong>None</strong> of the reports are ready.</div><div class="ev">none = không cái nào (= 3+ thứ, phủ định)</div></div>
+    </div>
+    <div class="rb pu"><div class="rl">each vs every</div>
+      <div class="er"><div class="ee"><strong>Each</strong> employee received a bonus.</div><div class="ev">each = từng người một (nhấn mạnh cá nhân)</div></div>
+      <div class="er"><div class="ee"><strong>Every</strong> employee must sign the form.</div><div class="ev">every = tất cả (nhấn mạnh tổng thể)</div></div>
+      <div class="er"><div class="ee">These pens are 50 cents <strong>each</strong>.</div><div class="ev">each ở cuối câu = "mỗi cái" → không dùng every</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOME/ANY -->
+<div id="someany" class="sec">
+  <h1 class="sec-t">🔵 Some / Any / No — Điểm TOEIC Quan Trọng</h1>
+  <p class="sec-d">Đây là 3 từ định lượng xuất hiện nhiều nhất trong TOEIC và giao tiếp hàng ngày.</p>
+  <div class="card">
+    <div class="ct">📋 Quy tắc sử dụng</div>
+    <div class="rb gr"><div class="rl">SOME — câu khẳng định & lời đề nghị/yêu cầu lịch sự</div>
+      <div class="er"><div class="ee">I have <strong>some</strong> questions about the contract.</div><div class="ev">Câu khẳng định → some</div><div class="etg gr">Khẳng định</div></div>
+      <div class="er"><div class="ee">Would you like <strong>some</strong> coffee?</div><div class="ev">Lời mời → some (dù là câu hỏi)</div><div class="etg gr">Lời mời</div></div>
+      <div class="er"><div class="ee">Could I have <strong>some</strong> information?</div><div class="ev">Yêu cầu lịch sự → some</div><div class="etg gr">Yêu cầu</div></div>
+    </div>
+    <div class="rb bl"><div class="rl">ANY — câu hỏi & câu phủ định</div>
+      <div class="er"><div class="ee">Do you have <strong>any</strong> experience in sales?</div><div class="ev">Câu hỏi thực sự → any</div><div class="etg">Câu hỏi</div></div>
+      <div class="er"><div class="ee">We don't have <strong>any</strong> vacancies now.</div><div class="ev">Câu phủ định → any</div><div class="etg">Phủ định</div></div>
+      <div class="er"><div class="ee"><strong>Any</strong> employee can apply for the promotion.</div><div class="ev">any = bất kỳ ai → câu khẳng định nghĩa "bất kỳ"</div><div class="etg">Bất kỳ</div></div>
+    </div>
+    <div class="rb rd"><div class="rl">NO — câu khẳng định nhưng nghĩa phủ định</div>
+      <div class="er"><div class="ee">There are <strong>no</strong> vacancies at the moment.</div><div class="ev">no + noun = không có gì → câu khẳng định!</div><div class="etg rd">Phủ định tuyệt đối</div></div>
+      <div class="er"><div class="ee">He has <strong>no</strong> experience in this field.</div><div class="ev">= He doesn't have any experience.</div></div>
+    </div>
+    <div class="warn"><b>⚠️ Không dùng double negative với no:</b><br>
+    ❌ <span class="wro">There aren't no chairs.</span> → ✅ <span class="cor">There are no chairs.</span> / <span class="cor">There aren't any chairs.</span></div>
+  </div>
+</div>
+
+<!-- EXERCISES -->
+<div id="ex1" class="sec"></div>
+<div id="ex2" class="sec"></div>
+<div id="ex3" class="sec"></div>
+<div id="ex4" class="sec"></div>
+<div id="ex5" class="sec"></div>
+<div id="toeic" class="sec"></div>
+
+<!-- CHEATSHEET -->
+<div id="cheat" class="sec">
+  <h1 class="sec-t">📌 Bảng Tóm Tắt Nhanh — Tuần 2</h1>
+  <p class="sec-d">In ra và ôn mỗi ngày!</p>
+  <div class="card">
+    <div class="ct">⚡ Đại từ — tra nhanh</div>
+    <table class="cheat-table">
+      <thead><tr><th>Vai trò</th><th>Ngôi 1</th><th>Ngôi 2</th><th>Ngôi 3 (ít)</th><th>Ngôi 1 nhiều</th><th>Ngôi 3 nhiều</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Chủ ngữ</strong></td><td class="hi-sub">I</td><td class="hi-sub">you</td><td class="hi-sub">he/she/it</td><td class="hi-sub">we</td><td class="hi-sub">they</td></tr>
+        <tr><td><strong>Tân ngữ</strong></td><td class="hi-obj">me</td><td class="hi-obj">you</td><td class="hi-obj">him/her/it</td><td class="hi-obj">us</td><td class="hi-obj">them</td></tr>
+        <tr><td><strong>TT sở hữu + N</strong></td><td class="hi-pos-adj">my</td><td class="hi-pos-adj">your</td><td class="hi-pos-adj">his/her/its</td><td class="hi-pos-adj">our</td><td class="hi-pos-adj">their</td></tr>
+        <tr><td><strong>ĐT sở hữu độc lập</strong></td><td class="hi-pos-pro">mine</td><td class="hi-pos-pro">yours</td><td class="hi-pos-pro">his/hers/its</td><td class="hi-pos-pro">ours</td><td class="hi-pos-pro">theirs</td></tr>
+        <tr><td><strong>Phản thân</strong></td><td class="hi-ref">myself</td><td class="hi-ref">yourself</td><td class="hi-ref">himself/herself</td><td class="hi-ref">ourselves</td><td class="hi-ref">themselves</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="ct">⚡ Từ định lượng — tra nhanh</div>
+    <table class="cheat-table">
+      <thead><tr><th>Từ</th><th>Dùng với</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>much</strong></td><td>Uncountable</td><td>nhiều (câu hỏi/phủ định)</td><td>not much time</td></tr>
+        <tr><td><strong>many</strong></td><td>Countable (số nhiều)</td><td>nhiều</td><td>many employees</td></tr>
+        <tr><td><strong>a lot of</strong></td><td>Cả hai</td><td>nhiều (câu khẳng định)</td><td>a lot of work</td></tr>
+        <tr><td><strong>few</strong></td><td>Countable</td><td>ít (tiêu cực — thiếu)</td><td>few friends 😢</td></tr>
+        <tr><td><strong>a few</strong></td><td>Countable</td><td>một vài (tích cực — đủ)</td><td>a few days 😊</td></tr>
+        <tr><td><strong>little</strong></td><td>Uncountable</td><td>ít (tiêu cực — thiếu)</td><td>little time 😢</td></tr>
+        <tr><td><strong>a little</strong></td><td>Uncountable</td><td>một chút (tích cực — đủ)</td><td>a little help 😊</td></tr>
+        <tr><td><strong>some</strong></td><td>Cả hai</td><td>một số/ít (câu khẳng định)</td><td>some money</td></tr>
+        <tr><td><strong>any</strong></td><td>Cả hai</td><td>câu hỏi/phủ định</td><td>any questions?</td></tr>
+        <tr><td><strong>no</strong></td><td>Cả hai</td><td>không có (câu khẳng định)</td><td>no vacancies</td></tr>
+        <tr><td><strong>both</strong></td><td>Countable (2 thứ)</td><td>cả hai (khẳng định)</td><td>both options</td></tr>
+        <tr><td><strong>neither</strong></td><td>Countable (2 thứ)</td><td>cả hai đều không</td><td>neither option</td></tr>
+        <tr><td><strong>each</strong></td><td>Countable</td><td>từng người/vật (cá nhân)</td><td>each employee</td></tr>
+        <tr><td><strong>every</strong></td><td>Countable</td><td>mỗi/tất cả (tổng thể)</td><td>every meeting</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="ct">🚫 5 lỗi KHÔNG được mắc trong TOEIC</div>
+    <div style="display:grid;gap:8px">
+      <div style="background:var(--rdl);border-radius:8px;padding:11px;font-size:14px">❌ <span class="wro">That is hers book.</span> → ✅ <span class="cor">That is her book.</span> (trước N → tính từ sở hữu)</div>
+      <div style="background:var(--rdl);border-radius:8px;padding:11px;font-size:14px">❌ <span class="wro">He has many money.</span> → ✅ <span class="cor">He has a lot of money.</span> (money = uncountable → much/a lot of)</div>
+      <div style="background:var(--rdl);border-radius:8px;padding:11px;font-size:14px">❌ <span class="wro">I didn't see nobody.</span> → ✅ <span class="cor">I didn't see anybody.</span> (double negative)</div>
+      <div style="background:var(--rdl);border-radius:8px;padding:11px;font-size:14px">❌ <span class="wro">She enjoyed her.</span> → ✅ <span class="cor">She enjoyed herself.</span> (chủ ngữ = tân ngữ → phản thân)</div>
+      <div style="background:var(--rdl);border-radius:8px;padding:11px;font-size:14px">❌ <span class="wro">Between you and I</span> → ✅ <span class="cor">Between you and me</span> (sau giới từ → tân ngữ)</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+// ===== NAVIGATION =====
+function go(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function gn(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>{
+    b.classList.remove('on');
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('on');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== EXERCISE DATA =====
+const D1=[
+  {q:"The manager asked ___ to prepare the report by Friday.",a:"me",o:["I","me","my","mine"],ex:"Sau động từ 'asked' → tân ngữ → me (không phải I)"},
+  {q:"___ worked overtime last night to finish the project.",a:"They",o:["They","Them","Their","Themselves"],ex:"Vị trí chủ ngữ đầu câu → đại từ chủ ngữ → They"},
+  {q:"The director invited my colleague and ___ to the conference.",a:"me",o:["I","me","my","myself"],ex:"Sau động từ 'invited' và 'and' → tân ngữ → me. (không phải 'and I')"},
+  {q:"This contract is between the company and ___.",a:"us",o:["we","us","our","ours"],ex:"Sau giới từ 'between...and' → tân ngữ → us"},
+  {q:"___ is the CEO who founded the company in 2005.",a:"He",o:["He","Him","His","Himself"],ex:"Chủ ngữ của câu → đại từ chủ ngữ → He"},
+  {q:"Could you send ___ the updated invoice as soon as possible?",a:"us",o:["we","us","our","ours"],ex:"Sau 'send' (indirect object) → tân ngữ → us"},
+  {q:"The new policy affects all of ___ in the department.",a:"us",o:["we","us","our","ours"],ex:"Sau giới từ 'of' → tân ngữ → us"},
+  {q:"___ and I will represent the company at the trade fair.",a:"She",o:["She","Her","Hers","Herself"],ex:"'She and I' là chủ ngữ ghép → đại từ chủ ngữ → She"},
+  {q:"The HR team informed ___ about the new benefits package.",a:"them",o:["they","them","their","theirs"],ex:"Sau 'informed' → tân ngữ → them"},
+  {q:"Between you and ___, I think the project has some issues.",a:"me",o:["I","me","my","mine"],ex:"'Between you and me' là thành ngữ cố định → sau giới từ → me"},
+];
+
+const D2=[
+  {q:"Is this ___ report or mine?",a:"your",o:["you","your","yours","yourself"],ex:"Trước danh từ 'report' → tính từ sở hữu → your"},
+  {q:"The office on the left is ___, and the one on the right is the director's.",a:"ours",o:["we","us","our","ours"],ex:"Đứng cuối câu, không có danh từ sau → đại từ sở hữu → ours"},
+  {q:"The company increased ___ profits by 20% last year.",a:"its",o:["it","its","it's","itself"],ex:"Trước danh từ 'profits' (của công ty) → tính từ sở hữu → its (không có dấu phẩy!)"},
+  {q:"'Whose laptop is this?' 'It's ___.'",a:"hers",o:["her","hers","she","herself"],ex:"Đứng độc lập sau 'It's', thay thế cho 'her laptop' → đại từ sở hữu → hers"},
+  {q:"Each team member must submit ___ progress report by Monday.",a:"their",o:["they","them","their","theirs"],ex:"Trước danh từ 'progress report' → tính từ sở hữu → their"},
+  {q:"This seat is mine and that one is ___.",a:"yours",o:["you","your","yours","yourself"],ex:"Đứng cuối câu song song với 'mine' → đại từ sở hữu → yours"},
+  {q:"The client changed ___ mind about the design at the last minute.",a:"their",o:["they","them","their","theirs"],ex:"Trước danh từ 'mind' → tính từ sở hữu → their"},
+  {q:"'Which car is John's?' 'The blue one is ___.'",a:"his",o:["he","him","his","himself"],ex:"Đứng độc lập cuối câu → đại từ sở hữu → his (his = both possessive adj. and possessive pronoun)"},
+  {q:"We need to review ___ strategy before the presentation.",a:"our",o:["we","us","our","ours"],ex:"Trước danh từ 'strategy' → tính từ sở hữu → our"},
+  {q:"The marketing department submitted ___ quarterly report on time.",a:"its",o:["it","its","it's","their"],ex:"Trước 'quarterly report' (của phòng ban = it) → its"},
+];
+
+const D3=[
+  {q:"Amy had a great holiday. She really enjoyed ___.",a:"herself",o:["her","herself","she","hers"],ex:"Chủ ngữ (She) và tân ngữ là một người → đại từ phản thân → herself"},
+  {q:"I don't want you to pay for me. I'll pay for ___.",a:"myself",o:["me","myself","I","mine"],ex:"Chủ ngữ (I) = tân ngữ (trả tiền cho chính mình) → myself"},
+  {q:"The CEO ___ signed the contract to show its importance.",a:"himself",o:["him","himself","his","he"],ex:"Nhấn mạnh chính CEO ký (không phải ai khác) → himself (dùng để nhấn mạnh)"},
+  {q:"Don't worry. We can handle the project ___.",a:"ourselves",o:["us","ourself","ourselves","ours"],ex:"We (chủ ngữ) tự xử lý → ourselves (số nhiều)"},
+  {q:"The machine ___ is not broken; the problem is the software.",a:"itself",o:["it","itself","its","it's"],ex:"Nhấn mạnh chính cái máy (không phải bộ phận nào khác) → itself"},
+  {q:"Please help ___ to the refreshments after the meeting.",a:"yourselves",o:["you","yourself","yourselves","your"],ex:"Nói với nhiều người → yourselves (số nhiều)"},
+  {q:"She introduced ___ to all the new employees on her first day.",a:"herself",o:["her","herself","she","hers"],ex:"She (chủ) tự giới thiệu bản thân (tân) → herself"},
+  {q:"You need to concentrate. (Don't use 'yourself' here!)",a:"concentrate",o:["concentrate yourself","concentrate","you concentrate","yourself concentrate"],ex:"Sau 'concentrate' KHÔNG dùng phản thân. 'I need to concentrate.' ✅"},
+  {q:"They congratulated ___ on winning the contract.",a:"themselves",o:["them","themselves","they","theirs"],ex:"They (chủ) tự chúc mừng bản thân → themselves"},
+  {q:"I repaired the laptop ___. Nobody helped me.",a:"myself",o:["me","myself","by me","mine"],ex:"Nhấn mạnh tự làm → myself (= I did it, not somebody else)"},
+];
+
+const D4=[
+  {q:"We didn't eat ___. (dùng với câu phủ định)",a:"much",o:["much","many","a lot","little"],ex:"'much' dùng trong câu phủ định/hỏi để nói về lượng chung → much ✅"},
+  {q:"My mother drinks ___ tea. (câu khẳng định)",a:"a lot of",o:["much","many","a lot of","few"],ex:"Câu khẳng định, tea = uncountable → a lot of (không dùng 'much' trong câu khẳng định thông thường)"},
+  {q:"She isn't popular. She has ___ friends.",a:"few",o:["few","a few","little","a little"],ex:"few = không có nhiều → nghĩa TIÊU CỰC (bạn ít đến mức đáng buồn)"},
+  {q:"Can you lend me ___ dollars? I only need a small amount.",a:"a few",o:["few","a few","little","a little"],ex:"a few = một vài → nghĩa TÍCH CỰC (đủ dùng). dollars = countable → a few"},
+  {q:"There was ___ traffic on the road this morning. (bình thường/tích cực)",a:"a little",o:["few","a few","little","a little"],ex:"a little = một chút (đủ, không nhiều) → tích cực. traffic = uncountable → a little"},
+  {q:"Gary is very busy. He has ___ time for other things.",a:"little",o:["few","a few","little","a little"],ex:"little = gần như không có → tiêu cực. time = uncountable → little"},
+  {q:"Did you take ___ pictures at the conference?",a:"many",o:["much","many","a little","little"],ex:"Câu hỏi, pictures = countable (đếm được số nhiều) → many"},
+  {q:"I know this city quite well. I've been there ___ times.",a:"many",o:["much","many","lots","little"],ex:"times = countable (lần, đếm được) → many"},
+  {q:"He travels ___. He visits new countries every month.",a:"a lot",o:["much","many","a lot","little"],ex:"'travels a lot' = verb + a lot (không dùng 'much' sau động từ ở câu khẳng định)"},
+  {q:"We have ___ time before the meeting. Let's have coffee. (đủ thời gian)",a:"a little",o:["few","a few","little","a little"],ex:"a little = có một chút (đủ để uống cà phê) → tích cực. time = uncountable"},
+  {q:"There are ___ mistakes in this report. Please correct them.",a:"a few",o:["few","a few","little","a little"],ex:"a few mistakes = có một vài lỗi (thực tế). mistakes = countable → a few"},
+  {q:"___ people attended the seminar — only 5 out of 50 registered.",a:"Few",o:["Few","A few","Little","A little"],ex:"Few = rất ít (tiêu cực — chỉ 5/50 là đáng thất vọng). people = countable → few"},
+];
+
+const D5=[
+  {q:"Are there ___ restaurants near the office?",a:"any",o:["some","any","no","none"],ex:"Câu hỏi thực sự → any"},
+  {q:"I have got ___ close friends I can rely on.",a:"some",o:["some","any","no","none"],ex:"Câu khẳng định → some"},
+  {q:"Would you like ___ coffee before the meeting?",a:"some",o:["some","any","no","none"],ex:"Lời mời/đề nghị (Would you like...) → some (dù là câu hỏi)"},
+  {q:"John has just bought ___ new books about management.",a:"some",o:["some","any","no","none"],ex:"Câu khẳng định → some"},
+  {q:"Could you send me ___ information about the new policy?",a:"some",o:["some","any","no","none"],ex:"Yêu cầu lịch sự (Could you...) → some"},
+  {q:"We don't have ___ vacancies at the moment.",a:"any",o:["some","any","no","none"],ex:"Câu phủ định (don't have) → any"},
+  {q:"There are ___ tickets left. The event is sold out.",a:"no",o:["some","any","no","none"],ex:"'no + noun' trong câu khẳng định = không có. Câu vẫn dạng khẳng định!"},
+  {q:"___ of the applications met the minimum requirements.",a:"None",o:["Some","Any","No","None"],ex:"none of + the + noun (xác định) = không cái nào trong số đó"},
+  {q:"She didn't tell ___ about her plans to resign.",a:"anybody",o:["somebody","anybody","nobody","no one"],ex:"Câu phủ định (didn't tell) + người → anybody"},
+  {q:"Is there ___ else you'd like to discuss?",a:"anything",o:["something","anything","nothing","none"],ex:"Câu hỏi thực sự + vật → anything"},
+  {q:"I looked everywhere but I couldn't find the file ___.",a:"anywhere",o:["somewhere","anywhere","nowhere","everywhere"],ex:"Câu phủ định (couldn't find) + nơi chốn → anywhere"},
+  {q:"___ answered the phone even though I called three times.",a:"Nobody",o:["Somebody","Anybody","Nobody","None"],ex:"Câu khẳng định có nghĩa phủ định + người → Nobody (= No one answered)"},
+];
+
+const DT=[
+  {q:"The company provided ___ training opportunities for all new hires.",a:"some",o:["some","any","no","none"],ex:"Câu khẳng định → some training opportunities."},
+  {q:"Do you have ___ experience working in the finance sector?",a:"any",o:["some","any","no","none"],ex:"Câu hỏi thực sự → any experience."},
+  {q:"Please submit your reports to ___ or her assistant.",a:"her",o:["she","her","hers","herself"],ex:"Sau giới từ 'to' → tân ngữ → her."},
+  {q:"There is ___ information available about the merger yet.",a:"little",o:["few","a few","little","a little"],ex:"information = uncountable. 'little' = gần như không có thông tin (tiêu cực ở đây)."},
+  {q:"___ of the branches reported a loss last quarter.",a:"None",o:["Some","Any","No","None"],ex:"None of + the branches = không chi nhánh nào (trong số đó)."},
+  {q:"The director ___ approved the budget increase.",a:"himself",o:["him","himself","his","he"],ex:"Nhấn mạnh chính giám đốc (không ai khác) duyệt → himself."},
+  {q:"We have ___ time to prepare — the meeting starts in 5 minutes.",a:"little",o:["few","a few","little","a little"],ex:"time = uncountable. little = gần như không còn thời gian → tiêu cực."},
+  {q:"Could you forward the email to ___ colleagues in the Tokyo office?",a:"my",o:["me","my","mine","myself"],ex:"Trước danh từ 'colleagues' → tính từ sở hữu → my."},
+  {q:"___ employees attended the safety training — it was almost empty.",a:"Few",o:["Few","A few","Little","A little"],ex:"Few employees = ít đến mức đáng lo ngại → tiêu cực. employees = countable."},
+  {q:"I signed the contract ___. No lawyer was present.",a:"myself",o:["me","my","mine","myself"],ex:"Nhấn mạnh tự ký (không có luật sư) → myself."},
+  {q:"There aren't ___ resources available for this project.",a:"many",o:["much","many","little","few"],ex:"Câu phủ định. resources = countable (đếm được số nhiều) → many."},
+  {q:"The budget is ___ — there's just enough to cover expenses.",a:"a little",o:["few","a few","little","a little"],ex:"a little = có một chút (đủ dùng) → tích cực. budget = uncountable."},
+  {q:"___ department submitted the quarterly report on time.",a:"Every",o:["All","Every","Each of","Both"],ex:"Every + singular noun (department) = mỗi phòng ban (nhấn mạnh tổng thể, đi với danh từ số ít)."},
+  {q:"The new policy will affect ___ of us in the marketing team.",a:"all",o:["all","every","each","both"],ex:"all of us = tất cả chúng tôi. Dùng all of + pronoun (us/them...)."},
+  {q:"The manager asked my team members and ___ to stay late.",a:"me",o:["I","me","my","myself"],ex:"Sau 'asked...and' → tân ngữ → me (không phải 'and I')."},
+];
+
+// ===== ENGINE =====
+function buildEx(secId,title,inst,data){
+  const sec=document.getElementById(secId);
+  let html=`<div class="ex-block">
+    <div class="ex-hdr"><span class="ex-num">${title}</span><span class="ex-title">${inst}</span></div>
+    <div class="ex-inst">💡 Bấm chọn đáp án — kết quả và giải thích hiện ngay tức thì!</div>
+    <div class="ex-body">`;
+  data.forEach((q,i)=>{
+    html+=`<div class="qr">
+      <div class="qr-top"><span class="qr-n">Câu ${i+1}</span><span class="qr-q">${q.q.replace('___','<span class="blank">___</span>')}</span></div>
+      <div class="opts-row">${q.o.map(o=>`<button class="opt" onclick="pick('${secId}',${i},'${esc(o)}','${esc(q.a)}',this,'${esc(q.ex)}')">${o}</button>`).join('')}</div>
+      <div class="fb" id="${secId}_fb_${i}"></div>
+    </div>`;
+  });
+  html+=`</div><div class="sub-row"><span class="sc-disp" id="${secId}_sc">0/${data.length} câu</span><button class="btn btn-gh" onclick="resetEx('${secId}')">🔄 Làm lại</button></div></div>`;
+  sec.innerHTML=`<h1 class="sec-t">${title}</h1><p class="sec-d" style="margin-bottom:16px">${inst} — <strong>${data.length} câu · Đáp án tức thì</strong></p>`+html;
+}
+function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
+const _st={};
+function pick(sid,idx,chosen,correct,btn,expl){
+  if(!_st[sid])_st[sid]={d:0,c:0};
+  const s=_st[sid];
+  document.querySelectorAll(`#${sid}_fb_${idx}.show`).length && (btn.disabled=true) && 0;
+  const fb=document.getElementById(`${sid}_fb_${idx}`);
+  if(fb.classList.contains('show'))return;
+  document.querySelectorAll(`.qr:nth-child(${idx+1}) .opt`).forEach(b=>{b.disabled=true;if(b.textContent.trim()===correct.trim())b.classList.add('ok');else if(b.textContent.trim()===chosen.trim()&&chosen.trim()!==correct.trim())b.classList.add('err');});
+  // disable all opts in this qr
+  btn.closest('.qr').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent.trim()===correct.trim())b.classList.add('ok');else if(b.textContent.trim()===chosen.trim()&&chosen!==correct)b.classList.add('err');});
+  const ok=chosen.trim()===correct.trim();
+  s.d++;if(ok)s.c++;
+  document.getElementById(`${sid}_sc`).textContent=`${s.d} câu — ✅ ${s.c} đúng · ❌ ${s.d-s.c} sai`;
+  fb.className=`fb show ${ok?'ok':'err'}`;
+  fb.innerHTML=(ok?'✅ <strong>Chính xác!</strong>':'❌ <strong>Sai!</strong> Đáp án đúng: <strong>'+correct+'</strong>')+` &nbsp;|&nbsp; 💡 ${expl}`;
+}
+function resetEx(sid){
+  _st[sid]={d:0,c:0};
+  const m={ex1:[D1,'📝 Bài tập 1','Đại từ chủ ngữ & tân ngữ — Subject & Object Pronouns'],ex2:[D2,'📝 Bài tập 2','Sở hữu cách — Possessive Adjectives & Pronouns'],ex3:[D3,'📝 Bài tập 3','Đại từ phản thân — Reflexive Pronouns'],ex4:[D4,'📝 Bài tập 4','much / many / few / little — Từ định lượng cơ bản'],ex5:[D5,'📝 Bài tập 5','some / any / no / none — Từ định lượng'],toeic:[DT,'🏆 TOEIC Part 5','Tổng hợp Đại từ & Từ định lượng — Format thi thực tế']};
+  const [data,t,inst]=m[sid]||[D1,'',''];
+  buildEx(sid,t,inst,data);
+}
+function initAll(){
+  buildEx('ex1','📝 Bài tập 1','Đại từ chủ ngữ & tân ngữ — Subject & Object Pronouns',D1);
+  buildEx('ex2','📝 Bài tập 2','Sở hữu cách — Possessive Adjectives & Pronouns',D2);
+  buildEx('ex3','📝 Bài tập 3','Đại từ phản thân — Reflexive Pronouns',D3);
+  buildEx('ex4','📝 Bài tập 4','much / many / few / little — Từ định lượng cơ bản',D4);
+  buildEx('ex5','📝 Bài tập 5','some / any / no / none — Từ định lượng',D5);
+  buildEx('toeic','🏆 TOEIC Part 5','Tổng hợp — Format thi thực tế',DT);
+}
+initAll();
+</script>
+</body>
+</html>
